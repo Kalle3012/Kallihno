@@ -53,6 +53,7 @@ body { margin:0; font-family:'Fredoka','DejaVu Sans',sans-serif; color:#2b1d12; 
 .day .big { width:34mm; height:34mm; border-radius:50%; background:#fff; color:#C8102E; display:flex; flex-direction:column; align-items:center; justify-content:center }
 .day .big small { font-size:12pt; font-weight:700; margin-bottom:-2mm } .day .big b { font-size:44pt; line-height:1 }
 .day h2 { margin:0; font-size:15pt }
+.love { font-size:10pt; line-height:1.3; font-style:italic; max-width:86mm; padding:0 2mm }
 .need { background:#FFF9EE; color:#2b1d12; border-radius:3mm; padding:2mm 3mm; display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 3mm; width:86mm }
 .need .it { display:flex; align-items:center; gap:1.5mm; font-size:8pt; text-align:left }
 .need .it b { font-size:14pt; min-width:11mm } .need .it svg { height:6mm !important; width:auto }
@@ -93,13 +94,40 @@ def day_cards(st):
             items.append((s, "", LEG[s], img(s)[0][1] if img(s) else None))
     return [card(s, l, c, p, i + 1, len(items)) for i, (s, l, c, p) in enumerate(items)]
 
+LOVE = [
+    "Heute beginnt unser Countdown – und jeder Tag bis Weihnachten gehört dir.",
+    "Stein für Stein, so wie wir: langsam, mit Liebe und ganz fest zusammen.",
+    "Du bist der schönste Grund, jeden Tag ein Türchen aufzumachen.",
+    "Ein Bär ist kuschelig – aber an dich kommt er nicht heran.",
+    "Danke, dass du mein Lieblingsmensch bist.",
+    "Wenn du lachst, ist jeder Wintertag ein Sommertag.",
+    "Mit dir passt alles zusammen – fast so gut wie diese Steine.",
+    "Ich bin so stolz auf dich, jeden einzelnen Tag.",
+    "Zwei Beine stehen schon. Bei dir stehe ich auch immer – egal was kommt.",
+    "Du bist mein Zuhause, egal wo wir sind.",
+    "Fast Halbzeit! Und ich hab mich heute schon wieder ein bisschen mehr in dich verliebt.",
+    "Du machst aus ganz normalen Tagen die schönsten.",
+    "Heute bekommt der Bär seinen Bauch – und du eine dicke Umarmung von mir.",
+    "Mit dir ist sogar Steine sortieren romantisch.",
+    "Ich hoffe, du lächelst gerade. Das steht dir nämlich am besten.",
+    "Danke für jede Umarmung, jedes Lachen und jeden Kuss.",
+    "Wenn ich an dich denke, wird mir warm ums Herz – ganz ohne Glühwein.",
+    "Du bist mein Lieblingsgedanke am Morgen und mein letzter am Abend.",
+    "Mit dir möchte ich noch ganz viele Weihnachten feiern.",
+    "Jetzt bekommt der Bär einen Kopf – und ich bekomme dich nicht aus meinem.",
+    "Egal wie kalt es draußen ist – bei dir ist es immer warm.",
+    "Noch drei Türchen. Ich freue mich so auf Weihnachten mit dir.",
+    "Morgen ist es geschafft – genau wie ich, jedes Mal, wenn du mich anlächelst.",
+    "Frohe Weihnachten, mein Schatz! Dieser Bär ist für dich – und mein Herz sowieso. ♥",
+]
+
 def day_card(d, st):
     c = {k: sum(LEG[s][k] for s in st) for k in KEYS}
     need = "".join(f'<div class="it">{brick_svg(ICON[k], 0.7)}<b>{c[k]}x</b>{NAMES[k]}</div>' for k in KEYS if c[k])
     title = "Los geht's!" if d == 1 else ("Das große Finale!" if d == 24 else "Heute baust du weiter!")
     return (f'<div class="card day"><div class="fr"></div><div class="big"><small>TAG</small><b>{d}</b></div><h2>{title}</h2>'
             f'<div class="sub">Schritte {st[0]}–{st[-1]} · {sum(c.values())} Teile · {len(day_cards(st))} Karten</div>'
-            f'<div class="need">{need}</div><div class="sub">Erst sortieren und zählen, dann bauen!</div></div>')
+            f'<div class="need">{need}</div><div class="love">♥ {LOVE[d - 1]}</div></div>')
 
 def cover():
     b = "".join(brick_svg(k, 1) for k in ("b1", "r1", "b3", "r3"))
