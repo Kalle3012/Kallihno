@@ -17,7 +17,6 @@ DAY_OF = {s: d for d, st in enumerate(DAYS, 1) for s in st}
 
 def img(s):
     if s <= 28: return [("", f"bilder/s{s:02d}.png")]
-    if s == 98: return []
     out = [("", f"bilder/n{s:02d}.png")]
     if (HERE / f"bilder/n{s:02d}_lade.png").exists():
         out = [("Bär", out[0][1]), ("Schublade", f"bilder/n{s:02d}_lade.png")]
@@ -105,7 +104,7 @@ def day_card(d, st):
 def cover():
     b = "".join(brick_svg(k, 1) for k in ("b1", "r1", "b3", "r3"))
     return (f'<div class="card cover"><div class="fr"></div><div style="font-size:20pt">✦ ❄ ✦</div><h1>Mein Bären-<br>Adventskalender</h1>'
-            f'<div class="s">24 Türchen · 98 Bauschritte · 4.914 Steine</div><div class="bricks">{b}</div>'
+            f'<div class="s">24 Türchen · 98 Bauschritte · {f'{TOTAL:,}'.replace(',', '.')} Steine</div><div class="bricks">{b}</div>'
             f'<div class="s" style="margin-top:3mm">Dieser Kalender gehört:<br><br>______________________</div></div>')
 
 def info1():
