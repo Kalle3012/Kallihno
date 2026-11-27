@@ -9,13 +9,20 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor, Color
 
 FONTS = sys.argv[1] if len(sys.argv) > 1 else 'fonts'
+FORMAT = (sys.argv[2] if len(sys.argv) > 2 else 'A5').upper()
+# Papierformate (mm). Das Layout ist in A5-Einheiten (148 x 210) gezeichnet und wird
+# gleichmäßig hochskaliert (A3 = Faktor 2), horizontal auf dem Blatt zentriert.
+PAPER = {'A5': (148, 210), 'A4': (210, 297), 'A3': (297, 420)}
 pdfmetrics.registerFont(TTFont('Script', f'{FONTS}/GreatVibes-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('CormI', f'{FONTS}/Cormorant-Italic.ttf'))
 pdfmetrics.registerFont(TTFont('CormSB', f'{FONTS}/Cormorant-SemiBold.ttf'))
 
-W, H = 148, 210
-c = canvas.Canvas('Unser_erstes_Jahr_A5.pdf', pagesize=(W * mm, H * mm))
-c.setTitle('Unser erstes Jahr – A5 Bilderrahmen')
+W, H = 148, 210                      # Layout-Einheiten (A5)
+PW, PH = PAPER[FORMAT]               # echtes Papier
+K = PH / H                           # Skalierungsfaktor (A3: 2,0)
+OX = (PW - W * K) / 2                # horizontale Zentrierung
+c = canvas.Canvas(f'Unser_erstes_Jahr_{FORMAT}.pdf', pagesize=(PW * mm, PH * mm))
+c.setTitle(f'Unser erstes Jahr – {FORMAT} Bilderrahmen')
 cx = W / 2
 
 
@@ -60,9 +67,16 @@ def spaced(text, x, top, font, size, color, track):
     c.drawText(t)
 
 
-# Hintergrund
+# Hintergrund (ganzes Blatt), danach auf Zielformat skalieren
 c.setFillColor(BG)
-c.rect(0, 0, W * mm, H * mm, stroke=0, fill=1)
+c.rect(0, 0, PW * mm, PH * mm, stroke=0, fill=1)
+c.translate(OX * mm, 0)
+c.scale(K, K)
+
+
+def cm(v):
+    """Layout-mm -> echte cm als Text, z. B. 30 -> '6' bei A3."""
+    return f'{v * K / 10:.1f}'.rstrip('0').rstrip('.').replace('.', ',')
 
 # ---------- Ranken & Blüten ----------
 import math
@@ -197,14 +211,14 @@ def slot(x, top, w, h, label):
     c.drawCentredString((x + w / 2) * mm, Y(top + h / 2 + 1), label)
 
 
-slot(8, 28, 132, 45, 'Hauptfoto · 13,2 × 4,5 cm')
+slot(8, 28, 132, 45, f'Hauptfoto · {cm(132)} × {cm(45)} cm')
 
 months = ['Dezember', 'Januar', 'Februar', 'März', 'April', 'Mai',
           'Juni', 'Juli', 'August', 'September', 'Oktober', 'November']
 for i, m in enumerate(months):
     r, col = divmod(i, 4)
     x, top = 8 + col * 34, 78 + r * 37
-    slot(x, top, 30, 30, '3 × 3 cm')
+    slot(x, top, 30, 30, f'{cm(30)} × {cm(30)} cm')
     spaced(m.upper(), x + 15, top + 34.3, 'CormSB', 6.8, TXT, 0.9)
 
 # Widmung
