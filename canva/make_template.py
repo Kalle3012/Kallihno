@@ -64,16 +64,116 @@ def spaced(text, x, top, font, size, color, track):
 c.setFillColor(BG)
 c.rect(0, 0, W * mm, H * mm, stroke=0, fill=1)
 
-# Zierrahmen: doppelte feine Linie, Herzen in den Ecken
+# ---------- Ranken & Blüten ----------
+import math
+LEAF = HexColor('#9FAA8A')
+STEM = HexColor('#8C9879')
+PETAL = HexColor('#D9AAA3')
+PETAL2 = HexColor('#C48A83')
+
+
+def bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    pt = [u**3*p0[i] + 3*u*u*t*p1[i] + 3*u*t*t*p2[i] + t**3*p3[i] for i in (0, 1)]
+    d = [3*u*u*(p1[i]-p0[i]) + 6*u*t*(p2[i]-p1[i]) + 3*t*t*(p3[i]-p2[i]) for i in (0, 1)]
+    return pt, math.atan2(d[1], d[0])
+
+
+def leaf(x, y, ang, L, Wd, col=LEAF):
+    c.saveState()
+    c.translate(x, y)
+    c.rotate(math.degrees(ang))
+    p = c.beginPath()
+    p.moveTo(0, 0)
+    p.curveTo(L*0.3, -Wd, L*0.75, -Wd*0.8, L, 0)
+    p.curveTo(L*0.75, Wd*0.8, L*0.3, Wd, 0, 0)
+    p.close()
+    c.setFillColor(col)
+    c.drawPath(p, stroke=0, fill=1)
+    c.setStrokeColor(STEM); c.setLineWidth(0.08)
+    c.line(0, 0, L*0.8, 0)  # Blattader
+    c.restoreState()
+
+
+def flower(x, y, r, petals=5, rot=0, col=PETAL, col2=PETAL2):
+    for k in range(petals):
+        a = math.radians(rot + k*360/petals)
+        c.saveState()
+        c.translate(x, y)
+        c.rotate(math.degrees(a))
+        c.setFillColor(col2)
+        c.ellipse(-r*0.42, 0, r*0.42, r*1.05, stroke=0, fill=1)
+        c.setFillColor(col)
+        c.ellipse(-r*0.33, r*0.08, r*0.33, r*0.95, stroke=0, fill=1)
+        c.restoreState()
+    c.setFillColor(GOLD)
+    c.circle(x, y, r*0.28, stroke=0, fill=1)
+    c.setFillColor(HexColor('#E8D3A9'))
+    c.circle(x - r*0.07, y + r*0.07, r*0.1, stroke=0, fill=1)
+
+
+def bud(x, y, ang, r):
+    c.saveState(); c.translate(x, y); c.rotate(math.degrees(ang))
+    c.setFillColor(PETAL2); c.ellipse(0, -r*0.55, r*1.6, r*0.55, stroke=0, fill=1)
+    c.setFillColor(LEAF)
+    p = c.beginPath(); p.moveTo(-0.2, 0); p.curveTo(r*0.5, -r*0.8, r*0.8, -r*0.4, r*0.9, 0)
+    p.curveTo(r*0.8, r*0.4, r*0.5, r*0.8, -0.2, 0); p.close(); c.drawPath(p, stroke=0, fill=1)
+    c.restoreState()
+
+
+def vine(p0, p1, p2, p3, leaves, Ls=2.3, Ws=0.9, end='bud'):
+    """Ranke als Bezierkurve in lokalen mm-Koordinaten, Blätter abwechselnd links/rechts."""
+    c.setStrokeColor(STEM); c.setLineWidth(0.22); c.setLineCap(1)
+    p = c.beginPath(); p.moveTo(*p0); p.curveTo(*p1, *p2, *p3); c.drawPath(p, stroke=1, fill=0)
+    for i, t in enumerate(leaves):
+        (x, y), a = bez(p0, p1, p2, p3, t)
+        side = 1 if i % 2 == 0 else -1
+        k = 1 - 0.35*t
+        leaf(x, y, a + side*math.radians(42), Ls*k, Ws*k)
+    (x, y), a = bez(p0, p1, p2, p3, 1)
+    if end == 'bud':
+        bud(x, y, a, 0.9)
+    elif end == 'berry':
+        c.setFillColor(PETAL2); c.circle(x, y, 0.45, stroke=0, fill=1)
+
+
+def corner_spray(px, py, sx, sy, k=1.25):
+    """Blütenranke in einer Ecke. px/py = Eckpunkt (mm, von oben links), sx/sy = Spiegelung."""
+    c.saveState()
+    c.translate(px*mm, Y(py))
+    c.scale(sx*mm*k, -sy*mm*k)  # lokale Einheit = k mm, y nach unten (bzw. gespiegelt)
+    c.setFillColor(BG); c.circle(0, 0, 3.6, stroke=0, fill=1)
+    # Ranke entlang der oberen Kante
+    vine((0.5, 0.6), (8, 3.6), (16, -1.6), (27, 1.4), [0.12, 0.24, 0.36, 0.5, 0.63, 0.77, 0.9])
+    # Ranke entlang der seitlichen Kante
+    vine((0.6, 0.5), (3.4, 5.5), (-1.2, 10), (1.3, 16.5), [0.15, 0.32, 0.5, 0.68, 0.85], Ls=2.1, Ws=0.85)
+    # Nebenblüte + Hauptblüte
+    flower(11.5, 2.15, 1.25, rot=15)
+    flower(1.6, 9.2, 1.0, rot=40)
+    leaf(1.2, 1.2, math.radians(45), 4.2, 1.5)
+    leaf(1.2, 1.2, math.radians(10), 3.4, 1.2, col=HexColor('#B3BC9F'))
+    leaf(1.2, 1.2, math.radians(80), 3.4, 1.2, col=HexColor('#B3BC9F'))
+    flower(0.9, 0.9, 2.3, rot=8)
+    c.restoreState()
+
+
+def mini_vine(px, py, sx):
+    """Kleine waagrechte Ranke für den Trenner unter der Widmung."""
+    c.saveState()
+    c.translate(px*mm, Y(py))
+    c.scale(sx*mm, -mm)
+    vine((0, 0), (4, -1.2), (9, 1.0), (15, -0.2), [0.2, 0.4, 0.6, 0.8], Ls=1.8, Ws=0.7, end='berry')
+    c.restoreState()
+
+
+# Zierrahmen: doppelte feine Linie, Blütenranken in den Ecken
 c.setStrokeColor(GOLD)
 c.setLineWidth(0.6)
 c.rect(4.5 * mm, 4.5 * mm, (W - 9) * mm, (H - 9) * mm)
 c.setLineWidth(0.25)
 c.rect(5.6 * mm, 5.6 * mm, (W - 11.2) * mm, (H - 11.2) * mm)
-for x, t in [(5, 5), (W - 5, 5), (5, H - 5), (W - 5, H - 5)]:
-    c.setFillColor(BG)
-    c.circle(x * mm, Y(t), 1.8 * mm, stroke=0, fill=1)
-    heart(x, t - 1.2, 2.6)
+for x, t, sx, sy in [(5, 5, 1, 1), (W - 5, 5, -1, 1), (5, H - 5, 1, -1), (W - 5, H - 5, -1, -1)]:
+    corner_spray(x, t, sx, sy)
 
 # Überschrift + Datum
 c.setFillColor(ROSE)
@@ -112,9 +212,7 @@ c.setFillColor(TXT)
 c.setFont('CormI', 12.5)
 c.drawCentredString(cx * mm, Y(193.2), '365 Tage, unzählige Momente und jeder einzelne')
 c.drawCentredString(cx * mm, Y(198.6), 'war schöner mit dir. Ich liebe dich.')
-c.setStrokeColor(GOLD)
-c.setLineWidth(0.4)
-c.line((cx - 16) * mm, Y(202.4), (cx - 2.8) * mm, Y(202.4))
-c.line((cx + 2.8) * mm, Y(202.4), (cx + 16) * mm, Y(202.4))
+mini_vine(cx - 2.6, 202.4, -1)
+mini_vine(cx + 2.6, 202.4, 1)
 heart(cx, 201.1, 2.8, ROSE)
 c.save()
