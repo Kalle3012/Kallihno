@@ -1,5 +1,5 @@
-"""Erzeugt die A5-Vorlage 'Unser erstes Jahr' (148 x 210 mm). Alle Maße in mm.
-Aufruf: python3 make_template.py <ordner-mit-schriften>
+"""Erzeugt die Bilderrahmen-Vorlage 'Unser erstes Jahr' als PDF. Alle Maße in mm.
+Aufruf: python3 make_template.py <ordner-mit-schriften> [A5|A3|30x45]
 Schriften: Great Vibes, Cormorant Garamond (Google Fonts, auch in Canva verfügbar)."""
 import sys
 from reportlab.pdfgen import canvas
@@ -10,19 +10,29 @@ from reportlab.lib.colors import HexColor, Color
 
 FONTS = sys.argv[1] if len(sys.argv) > 1 else 'fonts'
 FORMAT = (sys.argv[2] if len(sys.argv) > 2 else 'A5').upper()
-# Papierformate (mm). Das Layout ist in A5-Einheiten (148 x 210) gezeichnet und wird
-# gleichmäßig hochskaliert (A3 = Faktor 2), horizontal auf dem Blatt zentriert.
-PAPER = {'A5': (148, 210), 'A4': (210, 297), 'A3': (297, 420)}
+# Jedes Format: Papier (mm), Layout-Einheiten W x H, Faktor K (Layout-Einheit -> mm)
+# und die senkrechten Positionen in Layout-Einheiten.
+A5_POS = dict(title=17.6, date=25.6, main=28, rows=(78, 115, 152), msg=(193.2, 198.6), div=202.4)
+LAYOUTS = {
+    'A5': dict(paper=(148, 210), W=148, H=210, K=1, pos=A5_POS),
+    'A3': dict(paper=(297, 420), W=148, H=210, K=2, pos=A5_POS),
+    # 30 x 45 cm: Fotos 6 x 6 cm / 26,4 x 9 cm, zusätzliche Höhe als Luft verteilt
+    '30X45': dict(paper=(300, 450), W=150, H=225, K=2,
+                  pos=dict(title=20.5, date=28.8, main=32, rows=(83, 122.5, 162),
+                           msg=(206.5, 212.2), div=216.2)),
+}
+L = LAYOUTS[FORMAT]
+P = L['pos']
 pdfmetrics.registerFont(TTFont('Script', f'{FONTS}/GreatVibes-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('CormI', f'{FONTS}/Cormorant-Italic.ttf'))
 pdfmetrics.registerFont(TTFont('CormSB', f'{FONTS}/Cormorant-SemiBold.ttf'))
 
-W, H = 148, 210                      # Layout-Einheiten (A5)
-PW, PH = PAPER[FORMAT]               # echtes Papier
-K = PH / H                           # Skalierungsfaktor (A3: 2,0)
+W, H = L['W'], L['H']                # Layout-Einheiten
+PW, PH = L['paper']                  # echtes Papier
+K = L['K']                           # Skalierungsfaktor
 OX = (PW - W * K) / 2                # horizontale Zentrierung
-c = canvas.Canvas(f'Unser_erstes_Jahr_{FORMAT}.pdf', pagesize=(PW * mm, PH * mm))
-c.setTitle(f'Unser erstes Jahr – {FORMAT} Bilderrahmen')
+c = canvas.Canvas(f'Unser_erstes_Jahr_{FORMAT.lower() if FORMAT[0].isdigit() else FORMAT}.pdf', pagesize=(PW * mm, PH * mm))
+c.setTitle(f'Unser erstes Jahr – {FORMAT} Bilderrahmen'.replace('30X45', '30 x 45 cm'))
 cx = W / 2
 
 
@@ -192,10 +202,10 @@ for x, t, sx, sy in [(5, 5, 1, 1), (W - 5, 5, -1, 1), (5, H - 5, 1, -1), (W - 5,
 # Überschrift + Datum
 c.setFillColor(ROSE)
 c.setFont('Script', 31)
-c.drawCentredString(cx * mm, Y(17.6), 'Unser erstes Jahr')
-spaced('03.12.2025', cx - 14.5, 25.6, 'CormSB', 8.5, SOFT, 1.1)
-spaced('03.12.2026', cx + 14.5, 25.6, 'CormSB', 8.5, SOFT, 1.1)
-heart(cx, 23.3, 2.6)
+c.drawCentredString(cx * mm, Y(P['title']), 'Unser erstes Jahr')
+spaced('03.12.2025', cx - 14.5, P['date'], 'CormSB', 8.5, SOFT, 1.1)
+spaced('03.12.2026', cx + 14.5, P['date'], 'CormSB', 8.5, SOFT, 1.1)
+heart(cx, P['date'] - 2.3, 2.6)
 
 
 def slot(x, top, w, h, label):
@@ -211,22 +221,23 @@ def slot(x, top, w, h, label):
     c.drawCentredString((x + w / 2) * mm, Y(top + h / 2 + 1), label)
 
 
-slot(8, 28, 132, 45, f'Hauptfoto · {cm(132)} × {cm(45)} cm')
+X0 = (W - 132) / 2
+slot(X0, P['main'], 132, 45, f'Hauptfoto · {cm(132)} × {cm(45)} cm')
 
 months = ['Dezember', 'Januar', 'Februar', 'März', 'April', 'Mai',
           'Juni', 'Juli', 'August', 'September', 'Oktober', 'November']
 for i, m in enumerate(months):
     r, col = divmod(i, 4)
-    x, top = 8 + col * 34, 78 + r * 37
+    x, top = X0 + col * 34, P['rows'][r]
     slot(x, top, 30, 30, f'{cm(30)} × {cm(30)} cm')
     spaced(m.upper(), x + 15, top + 34.3, 'CormSB', 6.8, TXT, 0.9)
 
 # Widmung
 c.setFillColor(TXT)
 c.setFont('CormI', 12.5)
-c.drawCentredString(cx * mm, Y(193.2), '365 Tage, unzählige Momente und jeder einzelne')
-c.drawCentredString(cx * mm, Y(198.6), 'war schöner mit dir. Ich liebe dich.')
-mini_vine(cx - 2.6, 202.4, -1)
-mini_vine(cx + 2.6, 202.4, 1)
-heart(cx, 201.1, 2.8, ROSE)
+c.drawCentredString(cx * mm, Y(P['msg'][0]), '365 Tage, unzählige Momente und jeder einzelne')
+c.drawCentredString(cx * mm, Y(P['msg'][1]), 'war schöner mit dir. Ich liebe dich.')
+mini_vine(cx - 2.6, P['div'], -1)
+mini_vine(cx + 2.6, P['div'], 1)
+heart(cx, P['div'] - 1.3, 2.8, ROSE)
 c.save()
