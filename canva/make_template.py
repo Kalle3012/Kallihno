@@ -10,6 +10,7 @@ from reportlab.lib.colors import HexColor, Color
 
 FONTS = sys.argv[1] if len(sys.argv) > 1 else 'fonts'
 FORMAT = (sys.argv[2] if len(sys.argv) > 2 else 'A5').upper()
+COLLAGE = len(sys.argv) > 3 and sys.argv[3].lower() == 'collage'  # 3-4 Fotos pro Monat
 # Jedes Format: Papier (mm), Layout-Einheiten W x H, Faktor K (Layout-Einheit -> mm)
 # und die senkrechten Positionen in Layout-Einheiten.
 A5_POS = dict(title=17.6, date=25.6, main=28, rows=(78, 115, 152), msg=(193.2, 198.6), div=202.4)
@@ -31,7 +32,7 @@ W, H = L['W'], L['H']                # Layout-Einheiten
 PW, PH = L['paper']                  # echtes Papier
 K = L['K']                           # Skalierungsfaktor
 OX = (PW - W * K) / 2                # horizontale Zentrierung
-c = canvas.Canvas(f'Unser_erstes_Jahr_{FORMAT.lower() if FORMAT[0].isdigit() else FORMAT}.pdf', pagesize=(PW * mm, PH * mm))
+c = canvas.Canvas(f'Unser_erstes_Jahr_{FORMAT.lower() if FORMAT[0].isdigit() else FORMAT}{"_Monatscollage" if COLLAGE else ""}.pdf', pagesize=(PW * mm, PH * mm))
 c.setTitle(f'Unser erstes Jahr – {FORMAT} Bilderrahmen'.replace('30X45', '30 x 45 cm'))
 cx = W / 2
 
@@ -226,10 +227,43 @@ slot(X0, P['main'], 132, 45, f'Hauptfoto · {cm(132)} × {cm(45)} cm')
 
 months = ['Dezember', 'Januar', 'Februar', 'März', 'April', 'Mai',
           'Juni', 'Juli', 'August', 'September', 'Oktober', 'November']
+# Monats-Collagen: 4 Aufteilungen im 30er-Quadrat (Layout-Einheiten), Steg G
+G = 0.75
+h2 = (30 - G) / 2            # halbe Kante
+t3 = (30 - 2 * G) / 3        # Drittel
+COLLAGES = [
+    # A: 4 gleich große Quadrate
+    [(0, 0, h2, h2), (h2 + G, 0, h2, h2), (0, h2 + G, h2, h2), (h2 + G, h2 + G, h2, h2)],
+    # B: großes Hochformat links, 2 kleine rechts
+    [(0, 0, 2 * t3 + G, 30), (2 * t3 + 2 * G, 0, t3, h2), (2 * t3 + 2 * G, h2 + G, t3, h2)],
+    # C: Querformat oben, 2 Quadrate unten
+    [(0, 0, 30, h2), (0, h2 + G, h2, h2), (h2 + G, h2 + G, h2, h2)],
+    # D: großes Querformat oben, 3 kleine unten
+    [(0, 0, 30, 2 * t3 + G), (0, 2 * t3 + 2 * G, t3, t3), (t3 + G, 2 * t3 + 2 * G, t3, t3),
+     (2 * (t3 + G), 2 * t3 + 2 * G, t3, t3)],
+]
+
+
+def collage_slot(x, top, parts):
+    c.setFillColor(Color(0.35, 0.25, 0.2, alpha=0.10))
+    c.rect((x - 0.5) * mm, Y(top + 31.3), 31.5 * mm, 31.5 * mm, stroke=0, fill=1)
+    c.setFillColor(HexColor('#FFFFFF'))
+    c.rect((x - 0.8) * mm, Y(top + 30.8), 31.6 * mm, 31.6 * mm, stroke=0, fill=1)
+    for n, (dx, dy, w, h) in enumerate(parts, 1):
+        c.setFillColor(SLOT)
+        c.rect((x + dx) * mm, Y(top + dy + h), w * mm, h * mm, stroke=0, fill=1)
+        c.setFillColor(SLOTT)
+        c.setFont('CormI', 5.2)
+        c.drawCentredString((x + dx + w / 2) * mm, Y(top + dy + h / 2 + 0.2), f'{cm(w)} × {cm(h)}')
+
+
 for i, m in enumerate(months):
     r, col = divmod(i, 4)
     x, top = X0 + col * 34, P['rows'][r]
-    slot(x, top, 30, 30, f'{cm(30)} × {cm(30)} cm')
+    if COLLAGE:
+        collage_slot(x, top, COLLAGES[i % 4])
+    else:
+        slot(x, top, 30, 30, f'{cm(30)} × {cm(30)} cm')
     spaced(m.upper(), x + 15, top + 34.3, 'CormSB', 6.8, TXT, 0.9)
 
 # Widmung
