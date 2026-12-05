@@ -140,5 +140,58 @@ videos = {
 for v, frames in videos.items():
     for i, (body, theme) in enumerate(frames):
         vt(f"{v}_{i}", body, *((RL, R) if theme else (GL, G)))
+
+# ---------- Produkt 3: Sparchallenge (Etsy) ----------
+L, LL = "#6B4FBB", "#EEE9FA"
+ST = ["Start", "52 Wochen", "100 Umschläge", "Mein Sparziel", "Übersicht"]
+wk = "".join(f"<tr style='background:{'#BFE3CF' if i < 4 else '#fff'}'><td>{i}</td><td class=n>{eur(i)}</td><td style='text-align:center'>{'✓' if i < 4 else ''}</td><td class=n>{eur(sum(range(1, i+1)) if i < 4 else 6)}</td></tr>" for i in range(1, 8))
+W52 = f"<table><tr><th>Woche</th><th class=n>Betrag</th><th>Gespart?</th><th class=n>Summe</th></tr>{wk}</table>"
+def grid(f=1, done=(5, 12, 20, 37, 50, 64, 81, 99), size=34):
+    cells = "".join(f"<td style='text-align:center;font-weight:700;font-size:{size}px;border:2px solid #fff;background:{'#BFE3CF' if n in done else '#F4F1FB'}'>{n*f:g}{' ✓' if n in done else ''}</td>" + ("</tr><tr>" if n % 10 == 0 and n < 100 else "") for n in range(1, 101))
+    return f"<table style='table-layout:fixed'><tr>{cells}</tr></table>"
+ZIEL = (f"<table><tr><th>Mein Sparziel</th><th class=n></th></tr><tr><td>Wofür?</td><td class=n><b>Urlaub Italien 🌴</b></td></tr>"
+        f"<tr><td>Zielbetrag</td><td class=n>{eur(1500)}</td></tr><tr><td>Bis</td><td class=n>01.07.2027</td></tr>"
+        f"<tr><td><b>Deine Rate</b></td><td class=n style='color:{L};font-weight:800'>{eur(250)} / Monat</td></tr>"
+        f"<tr><td>Gespart</td><td class=n>{eur(580)}</td></tr><tr><td>Fortschritt</td><td><div class=prog><b style='width:39%;background:{L}'></b></div></td></tr></table>")
+jobs.append(page("etsy_sc_1", f"<span class=pill>🇩🇪 DEUTSCH · EXCEL & GOOGLE SHEETS</span><h1>Spar&shy;challenge <span class=hl style='background:linear-gradient(transparent 55%,#D9CFF5 55%)'>2027</span></h1>"
+    f"<h2>52 Wochen · 100 Umschläge · eigenes Sparziel – mit Häkchen & Fortschrittsbalken</h2>{win(ST,'100 Umschläge',grid(size=28))}", SQ, SQ, LL, L))
+stiles = [("📅", "52 Wochen", "1 € mehr pro Woche = 1.378 €"), ("✉️", "100 Umschläge", "Bis zu 5.050 € – oder mit Faktor kleiner"),
+          ("🎯", "Mein Sparziel", "Ziel + Datum → deine Rate"), ("📊", "Übersicht", "Alle Challenges auf einen Blick")]
+jobs.append(page("etsy_sc_2", "<h1 style='font-size:110px'>Was ist drin?</h1><div class=grid>" +
+    "".join(f"<div class=tile><div class=ic>{i}</div><h3>{t}</h3><p>{d}</p></div>" for i, t, d in stiles) + "</div>", SQ, SQ, LL, L))
+jobs.append(page("etsy_sc_3", f"<h1 style='font-size:112px'>Häkchen setzen.<br>Zusehen, wie es wächst.</h1><h2>Jede Woche ein kleiner Betrag – am Ende 1.378 € auf dem Konto.</h2>{win(ST,'52 Wochen',W52)}", SQ, SQ, LL, L))
+
+# ---------- Pinterest-Pins (1000x1500) ----------
+def pin(name, body, bg=GL, acc=G): jobs.append(page(name, body, 1000, 1500, bg, acc, square=False))
+def lst(items, acc): return ("<div class=tile style='width:100%;padding:36px 44px'>" + "".join(
+    f"<p style='font-size:38px;line-height:1.35;margin:14px 0;opacity:1'><b style='color:{acc}'>{i+1}.</b> {t}</p>" for i, t in enumerate(items)) + "</div>")
+FOOT = "<div class=foot>Vorlage auf Deutsch · Excel & Google Sheets</div>"
+pin("pin_01", f"<span class=pill>SPARCHALLENGE</span><h1>1.378 € sparen – ohne es zu merken</h1><h2>Die 52-Wochen-Challenge: jede Woche nur 1 € mehr</h2>{win(ST,'52 Wochen',W52)}{FOOT}", LL, L)
+pin("pin_02", f"<span class=pill>100-UMSCHLÄGE-CHALLENGE</span><h1>5.050 € in 100 Schritten</h1>{win(ST,'100 Umschläge',grid(size=22))}<h2>Jeden Tag ein Feld abhaken ✓</h2>{FOOT}", LL, L)
+pin("pin_03", f"<span class=pill>FÜR KLEINES BUDGET</span><h1>Sparchallenge für Wenig&shy;verdiener: 1.010 €</h1>{win(ST,'100 Umschläge',grid(0.2, size=22))}<h2>Umschläge von 0,20 € bis 20 €</h2>{FOOT}", LL, L)
+pin("pin_04", f"<h1>Wie viel musst du für deinen Urlaub sparen? 🌴</h1>{win(ST,'Mein Sparziel',ZIEL)}<div class=big style='font-size:96px;color:{L}'>250 € / Monat</div>{FOOT}", LL, L)
+pin("pin_05", f"<span class=pill>BUDGET</span><h1>Die Budget-Ampel 🚦</h1><h2>Rot = drüber. Gelb = fast. Endlich sehen, wo das Geld bleibt.</h2>{win(TABS,'Budget',BUD)}{FOOT}")
+pin("pin_06", f"<span class=pill>SCHULDENFREI</span><h1>Wann bist du schuldenfrei?</h1>{win(TABS,'Schuldenfrei',SCH)}<div class=big style='font-size:90px'>08/2029 🎉</div>{FOOT}")
+pin("pin_07", f"<span class=pill>HAUSHALTSBUCH 2027</span><h1>Wohin geht eigentlich dein Geld?</h1>{win(TABS,'Jahresübersicht',CHART)}<h2>Einnahmen, Ausgaben & Sparquote – automatisch</h2>{FOOT}")
+pin("pin_08", "<span class=pill>SPARTIPPS</span><h1>7 Spartipps, die wirklich funktionieren</h1>" + lst([
+    "Abos einmal im Jahr kündigen & neu prüfen", "Sparrate direkt am Gehaltstag überweisen", "Einkaufsliste – und nur die",
+    "Budget pro Kategorie festlegen", "Strom & Versicherungen jährlich vergleichen", "24-Stunden-Regel vor Spontankäufen",
+    "Jede Ausgabe 1 Monat lang aufschreiben"], G) + "<div class=foot>Gratis Haushaltsbuch 2027 → Link 💚</div>")
+pin("pin_09", "<span class=pill>GELD-REGEL</span><h1>Die 50-30-20-Regel einfach erklärt</h1>" + lst([
+    "<b>50 %</b> für Fixkosten: Miete, Strom, Versicherungen, Lebensmittel", "<b>30 %</b> für Wünsche: Freizeit, Essen gehen, Shopping",
+    "<b>20 %</b> zum Sparen & Schuldenabbau", "Beispiel 2.000 € netto: 1.000 / 600 / 400 €"], G) + f"{FOOT}")
+pin("pin_10", "<span class=pill>NOTGROSCHEN</span><h1>Wie viel Notgroschen brauchst du?</h1>" + lst([
+    "Faustregel: <b>3 Netto-Monatsgehälter</b>", "Selbstständig? Eher 6 Monate", "Getrennt vom Girokonto (Tagesgeld)",
+    "Nur für echte Notfälle – nicht für Urlaub", "Mit fester Monatsrate aufbauen"], L) + "<div class=foot>Sparziel-Rechner in der Sparchallenge 2027</div>", LL, L)
+pin("pin_11", f"<span class=pill>FÜR PAARE 💕</span><h1>Wer zahlt was? Nie wieder Streit ums Geld</h1>{win(PT,'Ausgleich',AUSG)}{FOOT}", RL, R)
+pin("pin_12", "<span class=pill>FÜR PAARE 💕</span><h1>50/50 oder nach Einkommen teilen?</h1>" + lst([
+    "<b>50/50:</b> einfach, fair bei ähnlichem Gehalt", "<b>Nach Einkommen:</b> wer mehr verdient, zahlt mehr",
+    "Beispiel 2.600 € & 1.900 €: 58 % zu 42 %", "Persönliche Ausgaben zahlt jede/r selbst", "Einmal im Monat ausgleichen – fertig"], R) + f"{FOOT}", RL, R)
+pin("pin_13", f"<span class=pill>SPARCHALLENGE RÜCKWÄRTS</span><h1>52 Wochen – mit dem größten Betrag anfangen</h1><h2>Im teuren Dezember nur noch 1 € pro Woche. Gleiches Ergebnis: 1.378 €.</h2>{win(ST,'52 Wochen',W52)}{FOOT}", LL, L)
+pin("pin_14", "<span class=pill>BUNDLE</span><h1>Dein Finanz-Set 2027</h1><div class=grid>" + "".join(
+    f"<div class=tile style='padding:34px'><div class=ic style='font-size:60px'>{i}</div><h3 style='font-size:40px'>{t}</h3><p style='font-size:26px'>{d}</p></div>"
+    for i, t, d in [("📒", "Finanzplaner", "Budget, Sparziele, Schuldenfrei"), ("💕", "Haushaltsbuch Paare", "Fair teilen"),
+                    ("✉️", "Sparchallenge", "52 Wochen & 100 Umschläge"), ("🇩🇪", "Auf Deutsch", "Excel & Google Sheets")]) + f"</div>{FOOT}")
+pin("pin_15", f"<span class=pill>GRATIS</span><h1>Kostenloses Haushaltsbuch zum Download</h1><h2>Einnahmen & Ausgaben eintragen – der Rest rechnet sich selbst.</h2>{win(TABS,'Buchungen',JO)}<div class=foot>Excel & Google Sheets · auf Deutsch 💚</div>")
 json.dump([{"name": n, "w": w, "h": h} for n, w, h in jobs], open(os.path.join(OUT, "jobs.json"), "w"))
 print(len(jobs), "Seiten")

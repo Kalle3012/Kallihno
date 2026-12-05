@@ -1,6 +1,11 @@
 # Deine To-dos (nur du kannst das, ca. 2–3 Stunden insgesamt)
 
-Alles andere ist fertig: Produkte, Bilder, Videos und Texte.
+Alles andere ist fertig: **3 Produkte + 1 Bundle, 11 Etsy-Bilder, 15 Pinterest-Pins, 5 Videos und alle Texte.**
+
+> **Reihenfolge nach Wirkung (ohne Reichweite, ohne Budget):**
+> 1. **Etsy** – die Käufer suchen dort schon selbst. Wichtigster Schritt!
+> 2. **Pinterest** – wird ohne Follower gefunden. 15 Pins einmal vorplanen, dann läuft es allein.
+> 3. TikTok/Reels – nur, wenn du Lust hast. Bringt viel, braucht aber tägliche Zeit.
 Diese Schritte brauchen deine Identität, dein Bankkonto oder dein Handy. Deshalb kann ich sie nicht für dich machen.
 
 ## Heute (ca. 60 Min.)
@@ -13,14 +18,19 @@ Diese Schritte brauchen deine Identität, dein Bankkonto oder dein Handy. Deshal
   - Titel, Tags und Beschreibung aus `marketing/etsy-listing.md` kopieren
   - Preis: 14,90 € mit Sale −33 % (ergibt 9,90 €) für die ersten 2 Wochen
 - [ ] **Listing 2 „Haushaltsbuch für Paare“**: Datei `produkt/Paar-Haushaltsbuch_2027.xlsx`, Bilder `etsy_pa_1/2.png`, Video `tiktok_v5.mp4`, Texte siehe unten
+- [ ] **Listing 3 „Sparchallenge 2027“** und **Listing 4 „Finanz-Set (Bundle)“**: alle Texte, Bilder und Preise stehen in `marketing/etsy-listing-3-und-bundle.md`
 - [ ] Im Shop **Impressum und Widerrufsbelehrung** eintragen (in Deutschland Pflicht)
+
+## Pinterest (ca. 30 Min., danach läuft es allein)
+- [ ] Kostenloses Unternehmenskonto auf pinterest.de + 3 Pinnwände anlegen
+- [ ] Die 15 Pins `marketing/bilder/pin_01.png` bis `pin_15.png` mit dem Planungs-Tool vorplanen (1 pro Tag). Titel, Texte und Links: `marketing/pinterest-pins.md`
 
 ## Morgen (ca. 30 Min.)
 - [ ] **TikTok-Account** anlegen (Name passend zum Shop), Bio: *„Deutsche Finanz-Vorlagen 💚 Excel & Google Sheets ⬇️“*, Etsy-Shop-Link in die Bio
       (für Links in der Bio braucht TikTok je nach Kontotyp ein Business-Konto oder eine Mindestzahl an Followern; alternativ den Shop-Namen in die Bio schreiben)
 - [ ] Videos posten: `marketing/videos/tiktok_v1.mp4` bis `v5`, **eins pro Tag**. In der TikTok-App einen *Trend-Sound* leise darunterlegen (die Videos haben bewusst keinen Ton). Texte zum Reinkopieren stehen unten.
 - [ ] Dieselben Videos auf **Instagram Reels**, **YouTube Shorts** und **Pinterest** hochladen
-- [ ] **Pinterest-Pin** mit `marketing/bilder/pin_lite.png` erstellen, verlinkt auf deinen Etsy-Shop
+- [ ] Zusätzlich **Pinterest-Pin** mit `marketing/bilder/pin_lite.png` erstellen, verlinkt auf die Gratis-Version
 
 ## Lite-Version (Gratis-Köder)
 - [ ] In `produkt/Finanzplaner_2027_LITE_gratis.xlsx` im Blatt *Start* den Platzhalter `[HIER DEINEN ETSY-LINK EINFÜGEN]` ersetzen
@@ -28,7 +38,7 @@ Diese Schritte brauchen deine Identität, dein Bankkonto oder dein Handy. Deshal
 
 ## Sobald der erste Verkauf da ist
 - [ ] **Gewerbe anmelden** (online beim Gewerbeamt deiner Stadt), danach kommt der *Fragebogen zur steuerlichen Erfassung* übers ELSTER-Portal. Dort die **Kleinunternehmerregelung** ankreuzen.
-- [ ] Mir Bescheid sagen. Dann bauen wir Produkt 3 (z. B. Hochzeitsbudget oder EÜR für Selbstständige) und das Bundle.
+- [ ] Mir Bescheid sagen. Dann bauen wir Produkt 4 (z. B. Hochzeitsbudget oder EÜR für Selbstständige) und neue Pins.
 
 ---
 
