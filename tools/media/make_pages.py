@@ -193,5 +193,50 @@ pin("pin_14", "<span class=pill>BUNDLE</span><h1>Dein Finanz-Set 2027</h1><div c
     for i, t, d in [("📒", "Finanzplaner", "Budget, Sparziele, Schuldenfrei"), ("💕", "Haushaltsbuch Paare", "Fair teilen"),
                     ("✉️", "Sparchallenge", "52 Wochen & 100 Umschläge"), ("🇩🇪", "Auf Deutsch", "Excel & Google Sheets")]) + f"</div>{FOOT}")
 pin("pin_15", f"<span class=pill>GRATIS</span><h1>Kostenloses Haushaltsbuch zum Download</h1><h2>Einnahmen & Ausgaben eintragen – der Rest rechnet sich selbst.</h2>{win(TABS,'Buchungen',JO)}<div class=foot>Excel & Google Sheets · auf Deutsch 💚</div>")
+
+# ---------- Produkt 4: No-Buy-Jahr ----------
+P, PL = "#1F6F78", "#E3F1F2"
+NT = ["Start", "Meine Regeln", "No-Spend-Kalender", "Nicht gekauft", "Wunschliste", "Übersicht"]
+def kal(n=14):
+    marks = "✓✓✗✓✓✓✓✓✓✗✓✓✓✓"[:n]
+    cells = "".join(f"<td style='text-align:center;font-weight:700;background:{'#BFE3CF' if m == '✓' else '#F8C9C4'}'>{m}</td>" for m in marks)
+    heads = "".join(f"<th style='text-align:center'>{d}</th>" for d in range(1, n + 1))
+    return f"<table><tr><th>Jan</th>{heads}</tr><tr><td><b>2027</b></td>{cells}</tr></table>"
+NG = ("<table><tr><th>Nicht gekauft</th><th>Kategorie</th><th class=n>Preis</th></tr>"
+      + "".join(f"<tr><td>{a}</td><td>{b}</td><td class=n>{eur(c)}</td></tr>" for a, b, c in [
+          ("Pullover im Sale", "Kleidung", 39.99), ("Coffee to go (3×)", "Essen to go", 11.70), ("Duftkerze", "Deko", 18.90),
+          ("Pizza bestellt? Selbst gekocht!", "Essen to go", 24.50), ("Kopfhörer (30-Tage-Regel)", "Technik", 129)])
+      + f"<tr><td><b>Gespart</b></td><td></td><td class=n style='color:{P};font-weight:800'>{eur(224.09)}</td></tr></table>")
+WL = ("<table><tr><th>Wunsch</th><th class=n>Preis</th><th>Frühestens</th><th>Entscheidung</th></tr>"
+      f"<tr style='background:#BFE3CF'><td>Neue Kopfhörer</td><td class=n>{eur(129)}</td><td>01.02.</td><td>Nicht mehr gewollt ✓</td></tr>"
+      f"<tr><td>Winterstiefel (kaputt)</td><td class=n>{eur(89)}</td><td>09.02.</td><td>Gekauft</td></tr>"
+      f"<tr><td>Kaffeemaschine</td><td class=n>{eur(249)}</td><td>19.02.</td><td><b>noch 12 Tage</b></td></tr></table>")
+HL = "style='background:linear-gradient(transparent 55%,#BFE0E3 55%)'"
+jobs.append(page("etsy_nb_1", f"<span class=pill>🇩🇪 DEUTSCH · EXCEL & GOOGLE SHEETS</span><h1>Mein <span class=hl {HL}>No-Buy</span>-Jahr 2027</h1>"
+    f"<h2>No-Spend-Kalender · „Nicht gekauft“-Tracker · 30-Tage-Wunschliste</h2>{win(NT,'Nicht gekauft',NG)}", SQ, SQ, PL, P))
+ntiles = [("📜", "Meine Regeln", "Was ist tabu, was erlaubt – und warum"), ("📅", "No-Spend-Kalender", "365 Tage ✓ oder ✗ – mit Quote"),
+          ("💪", "Nicht gekauft", "Jeder Verzicht zählt als gespart"), ("⏳", "Wunschliste", "Die 30-Tage-Regel gegen Spontankäufe")]
+jobs.append(page("etsy_nb_2", "<h1 style='font-size:110px'>Was ist drin?</h1><div class=grid>" +
+    "".join(f"<div class=tile><div class=ic>{i}</div><h3>{t}</h3><p>{d}</p></div>" for i, t, d in ntiles) + "</div>", SQ, SQ, PL, P))
+jobs.append(page("etsy_nb_3", f"<h1 style='font-size:112px'>Jeder Tag ohne Kauf = ✓</h1><h2>Sieh schwarz auf weiß, was dein No-Buy-Jahr bringt.</h2>{win(NT,'No-Spend-Kalender',kal())}{win(NT,'Wunschliste',WL)}", SQ, SQ, PL, P))
+pin("pin_16", f"<span class=pill>NO BUY 2027</span><h1>Ein Jahr nichts Unnötiges kaufen?</h1><h2>So trackst du dein No-Buy-Jahr – und siehst, wie viel es bringt.</h2>{win(NT,'Nicht gekauft',NG)}{FOOT}", PL, P)
+pin("pin_17", "<span class=pill>LOW BUY YEAR</span><h1>No-Buy oder Low-Buy? Die Regeln</h1>" + lst([
+    "<b>No-Buy:</b> nichts Unnötiges, nur Basics", "<b>Low-Buy:</b> weniger & bewusster (z. B. 12 Teile/Jahr)", "Regeln aufschreiben – inkl. <b>Warum</b>",
+    "Ersatz erlaubt, Upgrades nicht", "Wünsche erst 30 Tage auf die Liste"], P) + f"{FOOT}", PL, P)
+pin("pin_18", f"<span class=pill>30-TAGE-REGEL</span><h1>Der Trick gegen Spontankäufe</h1><h2>Wunsch aufschreiben. 30 Tage warten. Meistens willst du es dann nicht mehr.</h2>{win(NT,'Wunschliste',WL)}{FOOT}", PL, P)
+
+# ---------- Neue TikTok-Videos (v6–v8) ----------
+vt("v6_0", "<h1>Ich mache 2027 ein <span class=hl " + HL + ">No-Buy-Jahr</span>. Hier ist mein System 👇</h1>", PL, P)
+vt("v6_1", f"<h2>Jeder Tag ohne Spontankauf = ✓</h2>{win(NT,'No-Spend-Kalender',kal(10))}", PL, P)
+vt("v6_2", f"<h2>Alles, was ich NICHT kaufe, zählt als gespart:</h2>{win(NT,'Nicht gekauft',NG)}", PL, P)
+vt("v6_3", "<h1 style='font-size:92px'>Mein No-Buy-Jahr 2027</h1><h2>Vorlage auf Deutsch · Excel & Google Sheets</h2><div class=big style='color:" + P + "'>Link in Bio 🌱</div>", PL, P)
+vt("v7_0", "<h1>5.050 € sparen mit <span class=hl style='background:linear-gradient(transparent 55%,#D9CFF5 55%)'>100 Umschlägen</span> ✉️</h1><h2>…oder 1.010 €, wenn's kleiner sein soll</h2>", LL, L)
+vt("v7_1", f"<h2>Jeden Tag ein Feld aussuchen & abhaken</h2>{win(ST,'100 Umschläge',grid(size=17))}", LL, L)
+vt("v7_2", "<div class=big style='color:" + L + "'>8 / 100 ✓<br>368 € gespart</div><h2>Die Tabelle rechnet automatisch mit.</h2>", LL, L)
+vt("v7_3", "<h1 style='font-size:92px'>Sparchallenge 2027</h1><h2>52 Wochen · 100 Umschläge · eigenes Ziel</h2><div class=big style='color:" + L + "'>Link in Bio 💜</div>", LL, L)
+vt("v8_0", "<h1>Die <span class=hl " + HL + ">30-Tage-Regel</span> hat mir dieses Jahr Hunderte Euro gespart</h1>", PL, P)
+vt("v8_1", f"<h2>Wunsch? Nicht kaufen – aufschreiben.</h2>{win(NT,'Wunschliste',WL)}", PL, P)
+vt("v8_2", "<h1 style='font-size:92px'>Nach 30 Tagen:</h1><h2>Kopfhörer für 129 €?<br>Wollte ich gar nicht mehr. ✓</h2>", PL, P)
+vt("v8_3", "<h1 style='font-size:92px'>Mein No-Buy-Jahr 2027</h1><h2>Wunschliste · No-Spend-Kalender · Tracker</h2><div class=big style='color:" + P + "'>Link in Bio 🌱</div>", PL, P)
 json.dump([{"name": n, "w": w, "h": h} for n, w, h in jobs], open(os.path.join(OUT, "jobs.json"), "w"))
 print(len(jobs), "Seiten")

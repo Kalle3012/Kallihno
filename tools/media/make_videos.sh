@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"; OUT=../../marketing/videos; mkdir -p "$OUT"
 DUR=(2.6 3.2 3.0 2.8)   # Sekunden pro Frame: Hook, Inhalt, Pointe, CTA
-for v in v1 v2 v3 v4 v5; do
+for v in ${@:-v1 v2 v3 v4 v5 v6 v7 v8}; do   # z. B. ./make_videos.sh v6 v7
   inputs=(); filt=""; 
   for i in 0 1 2 3; do
     d=${DUR[$i]}; n=$(python3 -c "print(int($d*30))")

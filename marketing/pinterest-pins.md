@@ -1,4 +1,4 @@
-# Pinterest: 15 fertige Pins
+# Pinterest: 18 fertige Pins
 
 **Warum Pinterest?** Pinterest ist eine Suchmaschine. Pins werden auch **ohne Follower** gefunden und bringen oft
 monatelang Besucher. Ideal ohne Reichweite.
@@ -9,7 +9,7 @@ monatelang Besucher. Ideal ohne Reichweite.
 
 ## Posten
 - **1–2 Pins pro Tag**, nicht alle auf einmal (Pinterest mag Regelmäßigkeit).
-- Mit dem **Planungs-Tool** in Pinterest kannst du alle 15 Pins in 15 Minuten vorplanen; danach läuft es von allein.
+- Mit dem **Planungs-Tool** in Pinterest kannst du alle 18 Pins in 15 Minuten vorplanen; danach läuft es von allein.
 - Link: immer zum passenden **Etsy-Listing** (Link aus der Adresszeile kopieren).
 - Titel und Beschreibung unten 1:1 reinkopieren.
 
@@ -30,6 +30,9 @@ monatelang Besucher. Ideal ohne Reichweite.
 | 13 | `bilder/pin_13.png` | Geld sparen | Sparchallenge |
 | 14 | `bilder/pin_14.png` | Haushaltsbuch & Budget | Bundle |
 | 15 | `bilder/pin_15.png` | Haushaltsbuch & Budget | Gratis-Lite-Version (oder Finanzplaner) |
+| 16 | `bilder/pin_16.png` | Geld sparen | No-Buy-Jahr |
+| 17 | `bilder/pin_17.png` | Geld sparen | No-Buy-Jahr |
+| 18 | `bilder/pin_18.png` | Geld sparen | No-Buy-Jahr |
 
 ## Titel & Beschreibungen
 
@@ -77,3 +80,12 @@ monatelang Besucher. Ideal ohne Reichweite.
 
 **Pin 15:** Kostenloses Haushaltsbuch zum Download (Excel)
 > Einnahmen und Ausgaben eintragen, der Rest rechnet sich selbst. Gratis-Version auf Deutsch für Excel & Google Sheets. #haushaltsbuchkostenlos #haushaltsbuch #gratis #geldsparen
+
+**Pin 16:** No Buy 2027: Ein Jahr nichts Unnötiges kaufen (Tracker)
+> Das No-Buy-Jahr als Vorlage: Regeln, No-Spend-Kalender und „Nicht gekauft“-Tracker. So siehst du, wie viel du sparst. #nobuy2027 #nobuyyear #geldsparen #minimalismus
+
+**Pin 17:** No-Buy oder Low-Buy? Die Regeln einfach erklärt
+> Der Unterschied in 5 Punkten, mit Vorlage zum Mitmachen auf Deutsch. #lowbuyyear #nobuychallenge #konsumreduzieren #sparen
+
+**Pin 18:** Die 30-Tage-Regel gegen Spontankäufe
+> Wunsch aufschreiben, 30 Tage warten, dann entscheiden. Meistens willst du es dann nicht mehr. Mit Wunschliste als Excel-Vorlage. #30tageregel #spontankauf #geldsparen #minimalismus
